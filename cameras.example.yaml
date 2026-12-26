@@ -1,0 +1,23 @@
+# Cấu hình nhiều camera Imou Life (tùy chọn).
+# Sao chép file này thành `cameras.yaml` để dùng nhiều camera cùng lúc.
+# Nếu không có file `cameras.yaml`, hệ thống sẽ tự động dùng cấu hình 1 camera trong `.env`.
+
+cameras:
+  - id: cong_truoc
+    name: "Camera Cổng Trước"
+    ip: "192.168.1.100"
+    user: "admin"
+    password: "your_safety_code_1"
+    port: 554
+    channel: 1
+    subtype: 1 # 1 = Sub stream (SD, nhẹ CPU), 0 = Main stream (HD)
+    cooldown_seconds: 60
+    # roi_box: [0.1, 0.25, 0.9, 1.0] # Tùy chọn: [x1, y1, x2, y2] theo tỉ lệ 0..1
+    # chat_ids: ["group_id_rieng"]   # Tùy chọn: ghi đè nhóm Zalo cho riêng camera này
+
+  - id: san_sau
+    name: "Camera Sân Sau"
+    # Hoặc điền trực tiếp rtsp_url đầy đủ:
+    rtsp_url: "rtsp://admin:your_safety_code_2@192.168.1.101:554/cam/realmonitor?channel=1&subtype=1"
+    cooldown_seconds: 90
+    enabled: false # Đặt true để kích hoạt camera này

@@ -1,0 +1,24 @@
+services:
+  imou-zalobot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: imou-zalobot
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Asia/Ho_Chi_Minh
+      - YOLO_MODEL=/app/models/yolov8n.pt
+    volumes:
+      - ./data/snapshots:/app/data/snapshots
+      - ./models:/app/models
+      # Bỏ dấu # bên dưới nếu bạn dùng cấu hình nhiều camera (tạo từ cameras.example.yaml):
+      # - ./cameras.yaml:/app/cameras.yaml:ro
+    ports:
+      - "8080:8080"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

@@ -1,0 +1,14 @@
+.git/
+.gitignore
+.env
+cameras.yaml
+data/
+models/
+tests/
+docs/
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+test_snapshot*.jpg

@@ -1,0 +1,17 @@
+# Cấu hình triển khai bằng Wrangler CLI (tùy chọn — bạn cũng có thể copy-paste worker.js thẳng lên web Cloudflare)
+name = "imou-zalobot"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ZALO_API_BASE_URL = "https://bot-api.zaloplatforms.com"
+ONLY_HUMAN_EVENTS = "true"
+COOLDOWN_SECONDS = "60"
+ACTIVE_HOURS = "00:00-23:59"
+TIMEZONE_OFFSET_HOURS = "7"
+
+# Đặt các biến nhạy cảm bằng lệnh wrangler secret (hoặc trên Dashboard Cloudflare):
+#   npx wrangler secret put ZALO_BOT_TOKEN
+#   npx wrangler secret put ZALO_CHAT_IDS
+#   npx wrangler secret put WEBHOOK_SECRET
+#   npx wrangler secret put DEVICE_NAMES_JSON
